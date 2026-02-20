@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+    بازی در خود سایت
+</head>
+<!DOCTYPE html>
+<html>
+<head>
+<title>dino Game Embed</title>
+<style>
+    /* استایل بازی */
+    #gameCanvas {
+        border: 2px solid #333;
+        background-color: #f7f7f7;
+        display: block;
+        margin: 20px auto;
+    }
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+    .instructions {
+        margin-top: 15px;
+        font-size: 0.9em;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<h1>dino</h1>
+<canvas id="gameCanvas" width="600" height="200"></canvas>
+<p>با کلیک بر روی صفحه یا زدن کلید فاصله (Space) بپرید.</p>
+<p class="instructions">برای ری‌استارت بازی، کلید **Enter** را فشار دهید.</p>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // متغیرهای وضعیت بازی
+    let dino, gravity, jumpVelocity, isJumping, score, gameSpeed, obstacles, isGameOver, lastObstacleTime, animationFrameId;
+    const groundY = canvas.height - 30;
+    const minObstacleGap = 1500; // حداقل فاصله بر حسب میلی ثانیه
+
+    // تابع رسم دایناسور
+    function drawDino() {
+        ctx.fillStyle = dino.color;
+        ctx.fillRect(dino.x, dino.y, dino.width, dino.height);
+    }
+
+    // تابع پرش
+    function jump() {
+        if (!isJumping && !isGameOver) {
+            isJumping = true;
+            jumpVelocity = -12;
+        }
+    }
+
+    // تابع تولید موانع (صخره)
+    function createObstacle() {
+        const obstacleHeight = 20 + Math.random() * 20;
+        const obstacle = {
+            x: canvas.width,
+            y: groundY - obstacleHeight,
+            width: 15,
+            height: obstacleHeight,
+            color: 'red'
+        };
+        obstacles.push(obstacle);
+        lastObstacleTime = Date.now();
+    }
+
+    // تابع رسم موانع
+    function drawObstacles() {
+        obstacles.forEach(obs => {
+            ctx.fillStyle = obs.color;
+            ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
+        });
+    }
+
+    // حلقه اصلی بازی
+    function gameLoop() {
+        // **نقطه کلیدی:** اگر بازی تمام شده، انیمیشن را متوقف کن و برگرد
+        if (isGameOver) {
+            if (animationFrameId) {
+                 cancelAnimationFrame(animationFrameId);
+            }
+            
+            // نمایش صفحه Game Over
+            ctx.fillStyle = 'black';
+            ctx.font = '30px Arial';
+            ctx.fillText('Game Over!', canvas.width / 2 - 80, canvas.height / 2);
+            ctx.fillText('Score: ' + Math.floor(score), canvas.width / 2 - 60, canvas.height / 2 + 40);
+            return;
+        }
+
+        const now = Date.now();
+
+        // پاک کردن صفحه
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // بروزرسانی موقعیت دایناسور
+        if (isJumping) {
+            dino.y += jumpVelocity;
+            jumpVelocity += gravity;
+        }
+        // بررسی برخورد با زمین
+        if (dino.y >= groundY - dino.height) {
+            dino.y = groundY - dino.height;
+            isJumping = false;
+            jumpVelocity = 0;
+        }
+
+        // بروزرسانی موانع
+        obstacles.forEach(obs => {
+            obs.x -= gameSpeed;
+        });
+
+        // حذف موانع خارج از صفحه و افزایش امتیاز
+        if (obstacles.length > 0 && obstacles[0].x + obstacles[0].width < 0) {
+            obstacles.shift();
+            score += 10;
+            gameSpeed += 0.05; // افزایش تدریجی سختی
+        }
+        
+        // تولید موانع جدید با فاصله زمانی
+        const effectiveMinGap = minObstacleGap * (1 / (gameSpeed / 5));
+        if (obstacles.length === 0 || (now - lastObstacleTime > effectiveMinGap)) {
+             createObstacle();
+        }
+        
+        // تشخیص برخورد (Collision Detection)
+        obstacles.forEach(obs => {
+            if (dino.x < obs.x + obs.width &&
+                dino.x + dino.width > obs.x &&
+                dino.y < obs.y + obs.height &&
+                dino.y + dino.height > obs.y) {
+                isGameOver = true;
+            }
+        });
+        
+        // رسم عناصر
+        ctx.strokeStyle = 'black';
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(canvas.width, groundY);
+        ctx.stroke();
+        
+        drawDino();
+        if (obstacles.length > 0) drawObstacles();
+        
+        // نمایش امتیاز
+        ctx.fillStyle = 'black';
+        ctx.font = '16px Arial';
+        ctx.fillText('Score: ' + Math.floor(score), 10, 20);
+
+        // درخواست فریم بعدی انیمیشن
+        animationFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    // تابع اولیه سازی مجدد بازی
+    function resetGame() {
+        // لغو هر فریم انیمیشنی که ممکن است هنوز در حال اجرا باشد
+        if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+        }
+        
+        dino = { x: 50, y: groundY - 30, width: 20, height: 30, color: 'blue' };
+        gravity = 0.6;
+        jumpVelocity = 0;
+        isJumping = false;
+        score = 0;
+        gameSpeed = 5;
+        obstacles = [];
+        isGameOver = false;
+        lastObstacleTime = 0;
+
+        // پاک کردن canvas و رسم اولیه
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = 'black';
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(canvas.width, groundY);
+        ctx.stroke();
+        drawDino(); 
+        
+        // ایجاد اولین مانع برای اطمینان از شروع بازی
+        createObstacle();
+        
+        // شروع مجدد حلقه بازی
+        animationFrameId = requestAnimationFrame(gameLoop);
+    }
+
+
+    // کنترل‌ها
+    document.addEventListener('keydown', function(e) {
+        // پرش (Space یا ArrowUp)
+        if (e.code === 'Space' || e.code === 'ArrowUp') {
+            jump();
+        }
+        // **ری‌استارت بازی با کلید Enter/Return**
+        if (e.key === 'Enter') {
+            if (isGameOver) { // فقط در صورت Game Over بودن، ری‌استارت کن
+                resetGame();
+            }
+        }
+    });
+
+    canvas.addEventListener('click', jump);
+
+    // مقداردهی اولیه و شروع بازی هنگام بارگذاری صفحه
+    resetGame();
+
+</script>
+</body>
+</html>

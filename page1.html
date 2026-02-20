@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+<head>
+<body style="margin:0; font-family:sans-serif; background:#111; color:#fff; text-align:center;">
+
+  </div>
+
+  <!-- 3. بخش تصویر گیمینگ (مرکز و اندازه متوسط) -->
+  <div style="margin: 0 auto; width:70%; height:50vh; background:url('images/gaming-bg.jpg') center/cover no-repeat; border-radius:10px;"></div>
+
+</body>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه گیمینگ</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #111;
+            color: #fff;
+            text-align: center;
+        }
+        /* استایل نوار بالا */
+        .top-bar {
+            width: 100%;
+            padding: 10px 0;
+            background: #1a1a1a;
+            border-bottom: 2px solid #00aaff;
+        }
+        .login-button {
+            padding: 8px 20px;
+            background: #00aaff;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        /* استایل منو */
+        .menu-links a {
+            color: inherit;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .menu-links a:nth-child(1) { color: #ff4d4d; } /* کانال آپارات */
+        .menu-links a:nth-child(3) { color: #4dffff; } /* بخش بازی ها */
+        .menu-links a:nth-child(5) { color: #99ff99; } /* بخش برنامه ها */
+        /* استایل تصویر گیمینگ */
+        .gaming-bg {
+            margin: 50px auto;
+            width: 70%;
+            height: 50vh;
+            background: url('images/gaming-bg.jpg') center/cover no-repeat;
+            border-radius: 10px;
+        }
+        
+        /* --- استایل پاپ‌آپ (مدال) --- */
+        .modal {
+            display: none; /* مخفی است به صورت پیش فرض */
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7); /* پس‌زمینه تار */
+        }
+        .modal-content {
+            background-color: #2c3e50;
+            margin: 15% auto; 
+            padding: 30px;
+            border: 1px solid #00aaff;
+            width: 80%; 
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.9);
+        }
+        .close-button {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #fff;
+            text-decoration: none;
+        }
+        .modal input[type="text"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background-color: #34495e;
+            color: white;
+        }
+    </style>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <!-- تگ حیاتی برای واکنش‌گرایی -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه بازی</title>
+    <style>
+        /* --- استایل‌های عمومی و دسکتاپ (پیش‌فرض) --- */
+        body {
+            font-family: Tahoma, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            text-align: right; /* برای فارسی */
+        }
+
+        header {
+            background-color: #16213e;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #0f3460;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #e94560;
+        }
+
+        .main-content {
+            padding: 20px;
+        }
+
+        .game-container {
+            display: flex;
+            flex-wrap: wrap; /* این اجازه می دهد که کارت‌ها در صورت کمبود فضا به خط بعدی بروند */
+            gap: 20px;
+            justify-content: center; /* در دسکتاپ، کارت‌ها را در وسط نگه می‌دارد */
+        }
+
+        .game-card {
+            background-color: #1e1e3f;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            width: calc(33.33% - 20px); /* 3 کارت در یک ردیف (در دسکتاپ بزرگ) */
+            max-width: 400px; /* حداکثر عرض برای هر کارت */
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.7);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-details {
+            padding: 15px;
+        }
+
+        .card-details h3 {
+            color: #ffffff;
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .card-price {
+            color: #54e342;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        /* --- استایل‌های مودال و دکمه‌ها --- */
+        .login-btn, .zarinpal-btn {
+            background-color: #e94560;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        .login-btn:hover, .zarinpal-btn:hover {
+            background-color: #c72c46;
+        }
+
+        /* مودال لاگین (شبیه‌سازی شده) */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 100; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.8);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #1e1e3f;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.9);
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- واکنش‌گرایی (Media Queries) برای موبایل --- */
+        @media (max-width: 900px) {
+            /* در تبلت‌ها: 2 کارت در هر ردیف */
+            .game-card {
+                width: calc(50% - 10px); 
+            }
+        }
+
+        @media (max-width: 600px) {
+            /* در موبایل: 1 کارت در هر ردیف */
+            .game-card {
+                width: 100%; /* کارت‌ها تمام عرض را اشغال می‌کنند */
+                max-width: 90%; /* مرکز قرار می‌گیرند */
+                margin: 0 auto;
+            }
+            
+            /* منو به صورت عمودی در موبایل */
+            .nav-links {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-links a {
+                margin: 5px 0;
+                padding: 5px 10px;
+                border-radius: 5px;
+                background-color: #16213e;
+                width: 100%;
+                text-align: center;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">GameStore</div>
+        <nav class="nav-links">
+            <a href="#" onclick="event.preventDefault(); openModal();">ورود / ثبت نام</a>
+            <a href="https://daramet.com/mr.ta.soltani" onclick="gotodaramet();" target="_blank">پرداخت با دارمت</a>
+            <a href="page5.html" target="_blank">اطلاع از اخبارات سایت</a>
+            <a href="page3.html" target="_blank">ارتباط با ما</a>
+            <a href="page2.html" target="_blank">بخش بازی های رایانه ای</a>
+            <a href="page4.html" target="_blank">بخش برنامه ها</a>
+            <a href="https://www.aparat.com/taha.s.o1391" target="_blank">کانال اپارات</a>
+            <a href="page6.html" target="_blank">بازی در داخل سایت</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <h2>بازی های موجود</h2>
+        <div class="game-container">
+            
+            <!-- کارت بازی 1 -->
+            <div class="game-card" onclick="console.log('کارت 1 کلیک شد')">
+                <img src="https://via.placeholder.com/400x200/e94560/ffffff?text=Game+Cover+1" class="card-image" alt="">
+                <div class="card-details">
+                    <h3>بازی بولی برای کامپیوتر</h3>
+                    <p>سازنده:rockstargames-حجم بازی:1/5 گیگا بایت</p>
+                    <div class="card-price">15000تومان</div>
+                    <button class="daramet-btn" onclick="event.stopPropagation(); gotodaramet(15000, 'بازی بولی');">خرید</button>
+                </div>
+            </div>
+
+            <!-- کارت بازی 2 -->
+            <div class="game-card" onclick="console.log('کارت 2 کلیک شد')">
+                <img src="https://via.placeholder.com/400x200/54e342/1a1a2e?text=Game+Cover+2" class="card-image" alt="کاور بازی 2">
+                <div class="card-details">
+                    <h3>بازی مسافرت طولانی برای کامپیوتر</h3>
+                    <p>یک ماجراجویی هیجان‌انگیز در دنیای فانتزی.</p>
+                    <div class="card-price">950,000 تومان</div>
+                    <button class="zarinpal-btn" onclick="event.stopPropagation(); goToZarinpal(950000, 'عنوان بازی B');">خرید</button>
+                </div>
+            </div>
+            
+            <!-- کارت بازی 3 -->
+            <div class="game-card" onclick="console.log('کارت 3 کلیک شد')">
+                <img src="https://via.placeholder.com/400x200/0f3460/ffffff?text=Game+Cover+3" class="card-image" alt="کاور بازی 3">
+                <div class="card-details">
+                    <h3>عنوان بازی C</h3>
+                    <p>استراتژی نبرد حماسی با گرافیک خیره کننده.</p>
+                    <div class="card-price">2,100,000 تومان</div>
+                    <button class="zarinpal-btn" onclick="event.stopPropagation(); goToZarinpal(2100000, 'عنوان بازی C');">خرید</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- مودال لاگین -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>ورود به حساب کاربری</h2>
+            <p>این بخش یک شبیه‌سازی از مودال لاگین است.</p>
+            <input type="text" placeholder="نام کاربری" style="width: 90%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #3f3f6f;">
+            <input type="password" placeholder="رمز عبور" style="width: 90%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #3f3f6f;">
+            <button class="login-btn">ورود</button>
+        </div>
+    </div>
+
+    <script>
+        // تابع شبیه‌سازی زرین‌پال
+        function goToZarinpal(amount, gameName) {
+            alert(`شبیه‌سازی انتقال به درگاه زرین‌پال برای خرید ${gameName} به مبلغ ${amount.toLocaleString()} تومان.`);
+            // در اینجا منطق واقعی انتقال به زرین‌پال قرار می‌گیرد.
+        }
+
+        // توابع مودال
+        function openModal() {
+            document.getElementById('loginModal').style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').style.display = "none";
+        }
+
+        // بستن مودال با کلیک خارج از آن
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+</head>
+<body>
+
+  <!-- 1. بخش لاگین بالا -->
+  <div class="top-bar">
+    <div style="width: 90%; margin: 0 auto; display: flex; justify-content: flex-end;">
+        <button class="login-button" onclick="openModal()">ورود / ثبت نام</button>
+    </div>
+  </div>
+
+  <!-- 2. محتوای اصلی (عنوان و منو) -->
+  <div style="padding-top: 50px; padding-bottom: 50px;"> 
+    <h1 style="font-size: 1.5em; margin-bottom: 25px;">
+        فروشگاه بازی های رایانه ای tpgames
+    </h1>
+    
+  </div>
+
+
+ 
+
+
+      <div id="step2" style="display:none;">
+          <input type="text" id="verification_code" placeholder="کد 5 رقمی ارسال شده" maxlength="5">
+          <button class="login-button" onclick="verifyCode()" style="width: 100%;">تأیید و ورود</button>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 0.9em;"></p>
+    </div>
+  </div>
+
+  <script>
+
+
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>Gaming Page</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 200vh;
+    font-family: sans-serif;
+    color: white;
+    text-align: center;
+    padding-top: 40vh;
+
+    background: linear-gradient(180deg, #2a003f, #5b00a6, #9d00ff);
+    background-attachment: fixed;
+    transition: background 0.5s;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  h1 {
+    text-shadow: 0 0 10px #c77dff, 0 0 20px #9d4edd;
+  }
+</style>
+
+</head>
+<body>
+
+<h1>Welcome Gamer 🎮</h1>
+<button onclick="changeColor()">تغییر رنگ بک‌گراند</button>
+
+<script>
+function changeColor() {
+  const colors = [
+    "linear-gradient(180deg,#240046,#5a189a,#9d4edd)",
+    "linear-gradient(180deg,#000000,#240046,#3c096c)",
+    "linear-gradient(180deg,#3a0ca3,#7209b7,#b5179e)"
+  ];
+
+  const random = colors[Math.floor(Math.random() * colors.length)];
+  document.body.style.background = random;
+}
+</script>
+
+</body>
+</html>
+
+
+
+<style> → CSS داخل همون فایل
+
+<script> → JavaScript داخل همون فایل
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>Gaming Page</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 200vh;
+    font-family: sans-serif;
+    color: white;
+    text-align: center;
+    padding-top: 40vh;
+
+    background: linear-gradient(180deg, #2a003f, #5b00a6, #9d00ff);
+    background-attachment: fixed;
+    transition: background 0.5s;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  h1 {
+    text-shadow: 0 0 10px #c77dff, 0 0 20px #9d4edd;
+  }
+</style>
+
+</head>
+<body>
+
+<h1>Welcome Gamer 🎮</h1>
+<button onclick="changeColor()">تغییر رنگ بک‌گراند</button>
+
+<script>
+function changeColor() {
+  const colors = [
+    "linear-gradient(180deg,#240046,#5a189a,#9d4edd)",
+    "linear-gradient(180deg,#000000,#240046,#3c096c)",
+    "linear-gradient(180deg,#3a0ca3,#7209b7,#b5179e)"
+  ];
+
+  const random = colors[Math.floor(Math.random() * colors.length)];
+  document.body.style.background = random;
+}
+</script>
+
+</body>
+</html>
+
+
+
+<style> → CSS داخل همون فایل
+
+<script> → JavaScript داخل همون فایل

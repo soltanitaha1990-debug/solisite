@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+    بخش برنامه ها
+</head>
+<body>
+     <link rel="stylesheet" href="main-style.css">
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه دانلود بازی</title>
+    <style>
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-image: url('gaming-background.png'); /* اگر این فایل را دارید */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+            max-width: 600px;
+        }
+        h1 {
+            color: #00FFFF;
+            text-shadow: 0 0 10px #00FFFF;
+        }
+        .download-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background-color: #FF4500; /* نارنجی متمایل به قرمز */
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.4em;
+            font-weight: bold;
+            border: 3px solid #FFD700; /* حاشیه طلایی */
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .download-button:hover {
+            background-color: #FF8C00; /* نارنجی روشن‌تر */
+            transform: scale(1.05);
+        }
+        .game-icon {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            border: 5px solid #00FFFF;
+            box-shadow: 0 0 15px #00FFFF;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="images/Screenshot_2026-02-01_01-56-04.png" alt="Screenshot_2026-02-01_01-56-04" class="game-icon"> <!-- اگر این فایل را دارید
+<h1> رفع تحریم بازی های رایانه ای هستسدنبال برنامه برای 
+        <p>پس برنامه packet raft به دردت میخوره</p>
+
+        <!-- بخش مهم: لینک دانلود مستقیم -->
+        <!-- 
+        - '' نام فایل بازی شماست. 
+        - 'download' باعث می‌شود مرورگر فایل را دانلود کند نه اینکه آن را باز کند.
+        -->
+        <a href="apps/PacketRaft-Installer.exe" download="PacketRaft-Installer" class="download-button">
+            قیمت برنامه:15000 تومان
+        </a>
+
+        
+    
+
+</body>
+</html>
+
+  </div>
+
+  <script>
+    // --- منطق مودال لاگین (بدون تغییر) ---
+    var modal = document.getElementById("loginModal");
+    var step1 = document.getElementById("step1");
+    var step2 = document.getElementById("step2");
+    function openModal() { modal.style.display = "block"; step1.style.display = "block"; step2.style.display = "none"; }
+    function closeModal() { modal.style.display = "none"; }
+    function sendCode() {
+        const phone = document.getElementById('phone_number').value;
+        if (phone.length === 11 && phone.startsWith('09')) {
+            alert(`کد تأیید به شماره ${phone} ارسال شد (شبیه سازی شده).`);
+            step1.style.display = "none"; step2.style.display = "block";
+        } else { alert("لطفاً شماره تلفن معتبر 11 رقمی وارد کنید."); }
+    }
+    function verifyCode() {
+        const code = document.getElementById('verification_code').value;
+        if (code.length === 5) {
+            alert("ورود موفقیت آمیز بود! (شبیه سازی شده)");
+            closeModal(); 
+        } else { alert("لطفاً کد 5 رقمی صحیح را وارد کنید."); }
+    }
+    window.onclick = function(event) { if (event.target == modal) { closeModal(); } }
+
+
+    // --- منطق جدید پرداخت زرین پال ---
+    function goToZarinpal(productID, price) {
+        const zarinpalSandboxUrl = 'https://sandbox.zarinpal.com/pg/payment.xhtml'; // برای تست
+        // const zarinpalApiUrl = 'https://www.zarinpal.com/pg/services/PaymentGatewayImpl.asmx/PaymentRequest'; // برای تولید (نیاز به وب سرویس بک‌اند)
+
+        // پارامترهای فرضی که باید از سرور دریافت شوند:
+        const merchantID = 'YOUR_MERCHANT_ID'; // شناسه مرچنت شما
+        const callbackUrl = 'YOUR_CALLBACK_URL'; // آدرسی که زرین پال پس از پرداخت به آنجا برمیگردد
+
+        // ساخت لینک پرداخت فرضی (فقط برای نمایش ساختار)
+        const simulatedPaymentLink = `${zarinpalSandboxUrl}?MerchantID=${merchantID}&Amount=${price}&Description=خرید بازی ${productID}&CallbackURL=${callbackUrl}`;
+        
+        alert(`شما روی قیمت بازی ${productID} به مبلغ ${price.toLocaleString('fa-IR')} تومان کلیک کردید.\n\nبرای تکمیل خرید، باید به درگاه زیر هدایت شوید (این لینک فقط ساختار پرداخت را نشان می‌دهد):\n\n${simulatedPaymentLink}`);
+        
+        // در حالت واقعی، شما باید مرورگر را به این لینک هدایت کنید:
+        // window.location.href = simulatedPaymentLink; 
+    }
+  </script>
+</body>
+</html>
+
+    </div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه دانلود بازی</title>
+    <style>
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-image: url('gaming-background.png'); /* اگر این فایل را دارید */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+            max-width: 600px;
+        }
+        h1 {
+            color: #00FFFF;
+            text-shadow: 0 0 10px #00FFFF;
+        }
+        .download-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background-color: #FF4500; /* نارنجی متمایل به قرمز */
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.4em;
+            font-weight: bold;
+            border: 3px solid #FFD700; /* حاشیه طلایی */
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .download-button:hover {
+            background-color: #FF8C00; /* نارنجی روشن‌تر */
+            transform: scale(1.05);
+        }
+        .game-icon {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            border: 5px solid #00FFFF;
+            box-shadow: 0 0 15px #00FFFF;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="images/Screenshot_2026-02-01_01-48-41.png" alt="Screenshot_2026-02-01_01-48-41" class="game-icon"> <!-- اگر این فایل را دارید
+<h1>دنبال برنامه خفن هستی<h1/>
+        <p>برنامه foxit reader اجرای فایل pdfبر روی کامپیوتر</p>
+
+        <!-- بخش مهم: لینک دانلود مستقیم -->
+        <!-- 
+        - '' نام فایل بازی شماست. 
+        - 'download' باعث می‌شود مرورگر فایل را دانلود کند نه اینکه آن را باز کند.
+        -->
+        <a href="apps/Foxit.Reader.9.7.2.29539.rar" download="Foxit" class="download-button">
+           فیمت برنامه:15000تومان
+        </a>
+        
+    </div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه دانلود بازی</title>
+    <style>
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-image: url('gaming-background.png'); /* اگر این فایل را دارید */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+            max-width: 600px;
+        }
+        h1 {
+            color: #00FFFF;
+            text-shadow: 0 0 10px #00FFFF;
+        }
+        .download-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background-color: #FF4500; /* نارنجی متمایل به قرمز */
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.4em;
+            font-weight: bold;
+            border: 3px solid #FFD700; /* حاشیه طلایی */
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .download-button:hover {
+            background-color: #FF8C00; /* نارنجی روشن‌تر */
+            transform: scale(1.05);
+        }
+        .game-icon {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            border: 5px solid #00FFFF;
+            box-shadow: 0 0 15px #00FFFF;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="images/Screenshot_2026-02-05_02-03-48.png" alt="Screenshot_2026-02-05_02-03-48" class="game-icon"> <!-- اگر این فایل را دارید
+<h1>دنبال شاد میگردیh1/>
+        <p>پس دست دست نکن و همین الان دانلودش کن</p>
+
+        <!-- بخش مهم: لینک دانلود مستقیم -->
+        <!-- 
+        - '' نام فایل بازی شماست. 
+        - 'download' باعث می‌شود مرورگر فایل را دانلود کند نه اینکه آن را باز کند.
+        -->
+        <a href="apps/شاد.lnk" download="شاد" class="download-button"><br>
+            قیمت برنامه:10000تومان
+        </a>
+        
+    </div>
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>Gaming Page</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 200vh;
+    font-family: sans-serif;
+    color: white;
+    text-align: center;
+    padding-top: 40vh;
+
+    background: linear-gradient(180deg, #2a003f, #5b00a6, #9d00ff);
+    background-attachment: fixed;
+    transition: background 0.5s;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  h1 {
+    text-shadow: 0 0 10px #c77dff, 0 0 20px #9d4edd;
+  }
+</style>
+
+</head>
+<body>
+
+<h1>Welcome Gamer 🎮</h1>
+<button onclick="changeColor()">تغییر رنگ بک‌گراند</button>
+
+<script>
+function changeColor() {
+  const colors = [
+    "linear-gradient(180deg,#240046,#5a189a,#9d4edd)",
+    "linear-gradient(180deg,#000000,#240046,#3c096c)",
+    "linear-gradient(180deg,#3a0ca3,#7209b7,#b5179e)"
+  ];
+
+  const random = colors[Math.floor(Math.random() * colors.length)];
+  document.body.style.background = random;
+}
+</script>
+
+</body>
+</html>
+
+چی کار کردیم؟
+
+<style> → CSS داخل همون فایل
+
+<script> → JavaScript داخل همون فایل
